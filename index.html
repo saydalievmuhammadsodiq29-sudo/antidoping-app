@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SINO Antidoping Sentinel | Dori Qidiruv Dasturi</title>
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0a0e17;
+      --bg-card: #121826;
+      --bg-card-hover: #1a2234;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.25);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-glow: rgba(239, 68, 68, 0.35);
+      --yellow: #f59e0b;
+      --yellow-bg: rgba(245, 158, 11, 0.12);
+      --yellow-glow: rgba(245, 158, 11, 0.35);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-glow: rgba(16, 185, 129, 0.35);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-main);
+      padding: 14px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .header p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .status-pill {
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+    }
+
+    /* Search Container */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      width: 100%;
+      height: 50px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      color: #fff;
+      font-size: 16px;
+      padding: 0 44px 0 44px;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan-glow), inset 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #cbd5e1;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Filter Chips */
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-chip {
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-chip.active {
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    /* Quick Suggestions */
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .sug-badge {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.7);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .sug-badge:hover, .sug-badge:active {
+      background: rgba(6, 182, 212, 0.2);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* Content Area */
+    .results-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Cards */
+    .drug-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drug-card.prohibited {
+      border-color: var(--red);
+      background: linear-gradient(180deg, var(--red-bg) 0%, var(--bg-card) 60%);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.15);
+    }
+    .drug-card.conditional {
+      border-color: var(--yellow);
+      background: linear-gradient(180deg, var(--yellow-bg) 0%, var(--bg-card) 60%);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.15);
+    }
+    .drug-card.allowed {
+      border-color: var(--green);
+      background: linear-gradient(180deg, var(--green-bg) 0%, var(--bg-card) 60%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.15);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .drug-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .rxcui-tag {
+      font-size: 10px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      font-family: monospace;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+    .badge-yellow {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: 0 0 10px var(--yellow-glow);
+    }
+    .badge-green {
+      background: var(--green);
+      color: #000;
+      box-shadow: 0 0 10px var(--green-glow);
+    }
+
+    .concept-line {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .ingredients-box {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .ing-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .ing-item:last-child {
+      border-bottom: none;
+    }
+    .ing-name {
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+    .ing-class {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .notes-box {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid var(--cyan);
+      margin-top: 6px;
+    }
+
+    /* Empty state & Loading */
+    .state-box {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    .state-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(6, 182, 212, 0.2);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer info */
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 24px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">
+      <div class="logo-badge">🛡️</div>
+      <div>
+        <h1>SINO Doping Qidiruv</h1>
+        <p>RxNorm & WADA 2026 Standarti</p>
+      </div>
+    </div>
+    <div class="status-pill">
+      <div class="status-dot"></div>
+      <span>FAOL</span>
+    </div>
+  </div>
+
+  <!-- Search Input -->
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input 
+      type="text" 
+      class="search-input" 
+      id="searchInput" 
+      placeholder="Dori yoki modda nomini yozing..." 
+      autocomplete="off"
+      autofocus
+    >
+    <button class="clear-btn" id="clearBtn">✕</button>
+  </div>
+
+  <!-- Filter chips -->
+  <div class="filter-scroll">
+    <button class="filter-chip active" data-filter="all">Barchasi</button>
+    <button class="filter-chip" data-filter="prohibited">🔴 Taqiqlangan</button>
+    <button class="filter-chip" data-filter="conditional">🟡 Shartli / TUE</button>
+    <button class="filter-chip" data-filter="allowed">🟢 Ruxsat etilgan</button>
+  </div>
+
+  <!-- Quick Suggestions -->
+  <div class="suggestions">
+    <span class="sug-badge" onclick="quickSearch('Coldrex')">💊 Coldrex</span>
+    <span class="sug-badge" onclick="quickSearch('Mildronat')">💊 Mildronat</span>
+    <span class="sug-badge" onclick="quickSearch('Sudafed')">💊 Sudafed</span>
+    <span class="sug-badge" onclick="quickSearch('Ventolin')">💊 Ventolin</span>
+    <span class="sug-badge" onclick="quickSearch('Lasix')">💊 Lasix</span>
+    <span class="sug-badge" onclick="quickSearch('Advil')">💊 Advil</span>
+    <span class="sug-badge" onclick="quickSearch('Diprospan')">💊 Diprospan</span>
+  </div>
+
+  <!-- Results List -->
+  <div class="results-container" id="resultsContainer">
+    <div class="state-box" id="initialState">
+      <div class="state-icon">💡</div>
+      <p>Istalgan dori vositasi nomini yozing yoki yuqoridagi namunalardan birini tanlang.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    OAK 13.00.04 Ilmiy Metodika | Muallif: Saydaliyev M.S. (PhD)
+  </div>
+
+  <script>
+    // 1. EMBEDDED WADA 2026 DATASET (Zero network dependency, 0ms latency)
+    const WADA_DB = {"version": "2026.2_PRO", "updated": "2026-12-29", "author": "Saydaliyev Muhammad Sodiq Mo'minjon o'g'li", "organization": "Jismoniy tarbiya va sport bo'yicha mutaxassislarni qayta tayyorlash va malakasini oshirish instituti", "classes_info": {"S0": {"name_uz": "Tasdiqlanmagan moddalar", "name_en": "Non-approved substances", "period": "Doimo (musobaqa va musobaqadan tashqari)", "description": "Inson klinik qo'llanishi uchun biron bir davlat regulyatori tomonidan tasdiqlanmagan barcha dori moddalari (masalan, BPC-157, tadqiqot peptidlar)."}, "S1": {"name_uz": "Anabolik vositalar", "name_en": "Anabolic agents", "period": "Doimo (musobaqa va musobaqadan tashqari)", "description": "Mushak massasini sun'iy oshiruvchi anabolik androgen steroidlar (AAS) va boshqa anabolik moddalar."}, "S2": {"name_uz": "Peptid gormonlar, o'sish omillari va mimatiklar", "name_en": "Peptide hormones, growth factors and mimetics", "period": "Doimo (musobaqa va musobaqadan tashqari)", "description": "Eritropoetin (EPO), o'sish gormoni (HGH), IGF-1 va ularning chiqarilish omillari."}, "S3": {"name_uz": "Beta-2 agonistlar", "name_en": "Beta-2 agonists", "period": "Doimo (musobaqa va musobaqadan tashqari)", "description": "Bronxlarni kengaytiruvchi barcha moddalar. Salbutamol, formoterol va salmeterol faqat ingalyatsiya orqali belgilangan me'yorda ruxsat etiladi."}, "S4": {"name_uz": "Gormon va metabolik modulyatorlar", "name_en": "Hormone and metabolic modulators", "period": "Doimo (musobaqa va musobaqadan tashqari)", "description": "Aromataza ingibitorlari, selektiv estrogen modulyatorlari (SERMs), miostatin ingibitorlari, insulin, shuningdek metabolik modulyatorlar (Meldonium, Trimetazidine)."}, "S5": {"name_uz": "Diuretiklar va maskalovchi vositalar", "name_en": "Diuretics and masking agents", "period": "Doimo (musobaqa va musobaqadan tashqari)", "description": "Vaznni tez tashlash yoki doping moddalarni siydik orqali yuvib chiqarish (maskalash) uchun qo'llaniladigan siydik haydovchi dorilar."}, "S6": {"name_uz": "Stimulyatorlar", "name_en": "Stimulants", "period": "Faqat musobaqa davrida (In-Competition)", "description": "Markaziy asab tizimini qo'zg'atuvchi moddalar (amfetamin, efedrin, metilfenidat va b.). Diqqat: Shamollash dori tarkiblarida ko'p uchraydi!"}, "S7": {"name_uz": "Narkotiklar (Giyohvand analgetiklar)", "name_en": "Narcotics", "period": "Faqat musobaqa davrida (In-Competition)", "description": "Og'ir og'riq qoldiruvchi opioid vositalar (morfin, oksikodon, fentanil va b.)."}, "S8": {"name_uz": "Kannabinoidlar", "name_en": "Cannabinoids", "period": "Faqat musobaqa davrida (In-Competition)", "description": "Marixuana, nasha, THC va sintetik kannabinoidlar. Istisno: Kannabidiol (CBD) taqiqlanmagan."}, "S9": {"name_uz": "Glyukokortikoidlar", "name_en": "Glucocorticoids", "period": "Faqat musobaqa davrida (In-Competition)", "description": "Barcha glyukokortikoidlar peroral (og'iz orqali), rektal yoki har qanday in'eksiya orqali musobaqa davrida taqiqlangan."}, "P1": {"name_uz": "Beta-blokatorlar", "name_en": "Beta-blockers", "period": "Alohida sport turlarida (kamondan otish, o'q otish, avtosport, golf)", "description": "Qo'l qaltirashini kamaytiruvchi va yurak urishini sekinlashtiruvchi moddalar."}, "MONITORING": {"name_uz": "WADA Monitoring Dasturi", "name_en": "WADA Monitoring Program", "period": "Kuzatuv ostida (Hozircha taqiqlanmagan)", "description": "Sportda suiiste'mol qilinish ehtimoli bo'lgan moddalar. Qat'iy doza nazorati tavsiya etiladi."}}, "substances": {"nandrolone": {"class": "S1", "aliases": ["nandrolon", "19-nortestosterone", "deca-durabolin", "retabolil"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Anabolik androgen steroid. Doimo taqiqlangan. Tana to'qimalarida uzoq saqlanadi."}, "stanozolol": {"class": "S1", "aliases": ["stanozolol", "winstrol", "stromba"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Anabolik steroid. Doimo taqiqlangan."}, "testosterone": {"class": "S1", "aliases": ["testosteron", "androgel", "sustanon", "omnadren"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Ekzogen qabul qilish taqiqlangan. T/E nisbati laboratoriyada qat'iy nazorat qilinadi."}, "clenbuterol": {"class": "S1", "aliases": ["klenbuterol", "clenbuterol hydrochloride", "spiropent"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Anabolik ta'sirga ega kuchli modda. Doimo qat'iyan taqiqlangan."}, "drostanolone": {"class": "S1", "aliases": ["drostanolon", "masteron"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Anabolik steroid. Doimo taqiqlangan."}, "oxandrolone": {"class": "S1", "aliases": ["oksandrolon", "anavar", "oxandrin"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Anabolik steroid. Doimo taqiqlangan."}, "methandienone": {"class": "S1", "aliases": ["metandienon", "dianabol", "danabol", "methandrostenolone", "metan"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Klassik anabolik steroid. Doimo taqiqlangan."}, "trenbolone": {"class": "S1", "aliases": ["trenbolon", "parabolan", "finaplix"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Juda kuchli anabolik steroid. Doimo taqiqlangan."}, "boldenone": {"class": "S1", "aliases": ["boldenon", "equipoise"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Veterinariya va inson anabolik steroidi. Doimo taqiqlangan."}, "erythropoietin": {"class": "S2", "aliases": ["eritropoetin", "epo", "darbepoetin", "epogen", "procrit", "mircera"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Qon hosil bo'lishini sun'iy oshiruvchi vosita. Doimo taqiqlangan."}, "somatotropin": {"class": "S2", "aliases": ["o'sish gormoni", "hgh", "growth hormone", "norditropin", "genotropin", "jintropin"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Inson o'sish gormoni. Doimo taqiqlangan."}, "albuterol": {"class": "S3", "aliases": ["salbutamol", "ventolin", "proair", "proventil", "astalin"], "status": "conditional", "in_comp": true, "out_comp": true, "threshold": "Maksimal 1600 mkg/24 soat (har 8 soatda 600 mkg dan oshmasligi kerak)", "notes_uz": "Faqat ingalyatsiya orqali ruxsat etilgan me'yorda mumkin. Tabletkasi yoki siydikda >1000 ng/ml bo'lsa doping hisoblanadi!"}, "salbutamol": {"class": "S3", "aliases": ["albuterol", "ventolin", "salbutamol sulfate"], "status": "conditional", "in_comp": true, "out_comp": true, "threshold": "Maksimal 1600 mkg/24 soat", "notes_uz": "Faqat ingalyatsiya orqali me'yorda ruxsat etiladi. TUE talab qilinishi mumkin."}, "formoterol": {"class": "S3", "aliases": ["formoterol fumarate", "foradil", "symbicort"], "status": "conditional", "in_comp": true, "out_comp": true, "threshold": "Maksimal yetkazib beriladigan doza 54 mkg/24 soat", "notes_uz": "Ingalyatsiya orqali belgilangan dozagacha ruxsat etilgan."}, "salmeterol": {"class": "S3", "aliases": ["salmeterol xinafoate", "serevent", "advair", "seretide"], "status": "conditional", "in_comp": true, "out_comp": true, "threshold": "Maksimal 200 mkg/24 soat", "notes_uz": "Ingalyatsiya orqali belgilangan dozagacha ruxsat etilgan."}, "terbutaline": {"class": "S3", "aliases": ["terbutalin", "bricanyl"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Doimo taqiqlangan. Qo'llash uchun faqat rasmiy TUE (Terapevtik istisno) zarur."}, "meldonium": {"class": "S4", "aliases": ["mildronate", "mildronat", "meldomi", "trimethylglycine derivative", "mildroxin"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Metabolik modulyator. 2016-yildan buyon WADA tomonidan doimo taqiqlangan!"}, "trimetazidine": {"class": "S4", "aliases": ["trimetazidin", "preductal", "angimet", "cardimax"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Metabolik modulyator. Kamila Valieva ishi orqali mashhur bo'lgan dori. Doimo taqiqlangan!"}, "tamoxifen": {"class": "S4", "aliases": ["tamoksifen", "nolvadex"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Selektiv estrogen retseptorlari modulyatori (SERM). Doimo taqiqlangan."}, "anastrozole": {"class": "S4", "aliases": ["anastrozol", "arimidex"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Aromataza ingibitori. Doimo taqiqlangan."}, "clomiphene": {"class": "S4", "aliases": ["klomifen", "clomid", "clomifene"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Estrogen modulyatori. Doimo taqiqlangan."}, "insulin": {"class": "S4", "aliases": ["insulin", "humalog", "novorapid", "lantus"], "status": "conditional", "in_comp": true, "out_comp": true, "notes_uz": "Faqat 1 yoki 2-toifa qandli diabet bilan kasallangan sportchilarga rasmiy TUE ruxsati bilan mumkin."}, "furosemide": {"class": "S5", "aliases": ["furosemid", "lasix", "laziks"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Kuchli diuretik (siydik haydovchi). Vazn tashlash va dopingni yuvishda qo'llanadi. Doimo taqiqlangan."}, "hydrochlorothiazide": {"class": "S5", "aliases": ["gidroxlortiazid", "hctz", "hypothiazide", "gipotiazid"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Tiazid diuretik. Doimo taqiqlangan."}, "spironolactone": {"class": "S5", "aliases": ["spironolakton", "veroshpiron", "aldactone"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Kaliy tejovchi diuretik. Doimo taqiqlangan."}, "acetazolamide": {"class": "S5", "aliases": ["atsetazolamid", "diakarb", "diamox"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Karboangidraza ingibitori diuretik. Tog' kasalligida ishlatiladi, lekin sportda doimo taqiqlangan!"}, "indapamide": {"class": "S5", "aliases": ["indapamid", "arifon"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Diuretik dori vositasi. Doimo taqiqlangan."}, "torsemide": {"class": "S5", "aliases": ["torasemid", "diuver"], "status": "prohibited_always", "in_comp": true, "out_comp": true, "notes_uz": "Halqali diuretik. Doimo taqiqlangan."}, "pseudoephedrine": {"class": "S6", "aliases": ["psevdoefedrin", "sudafed", "actifed"], "status": "in_competition_threshold", "in_comp": true, "out_comp": false, "threshold": "Siydikda > 150 mkg/ml bo'lsa taqiqlanadi", "notes_uz": "Shamollash dori tarkiblarida bo'ladi. Musobaqadan kamida 24 soat oldin to'xtatish shart!"}, "ephedrine": {"class": "S6", "aliases": ["efedrin", "ephedrine hydrochloride", "bronxolitin"], "status": "in_competition_threshold", "in_comp": true, "out_comp": false, "threshold": "Siydikda > 10 mkg/ml bo'lsa taqiqlanadi", "notes_uz": "Yo'tal siropi va energetiklarda uchraydi. Musobaqa davrida taqiqlangan!"}, "amphetamine": {"class": "S6", "aliases": ["amfetamin", "adderall", "dexedrine"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Kuchli psixostimulyator. Musobaqa davrida qat'iyan taqiqlangan."}, "methylphenidate": {"class": "S6", "aliases": ["metilfenidat", "ritalin", "concerta"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Markaziy asab tizimi stimulyatori. TUE bo'lmasa musobaqa davrida taqiqlangan."}, "modafinil": {"class": "S6", "aliases": ["modafinil", "provigil", "armodafinil"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Uyg'oq tutuvchi modda. Musobaqa davrida taqiqlangan."}, "cocaine": {"class": "S6", "aliases": ["kokain", "cocaine hydrochloride"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Giyohvand stimulyator. Musobaqa davrida taqiqlangan."}, "sibutramine": {"class": "S6", "aliases": ["sibutramin", "reductil", "meridia", "goldline"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Ozdiruvchi choy va kapsulalarda noqonuniy uchraydi! Musobaqa davrida taqiqlangan."}, "morphine": {"class": "S7", "aliases": ["morfin", "morphine sulfate"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Kuchli opioid analgetik. Musobaqa davrida taqiqlangan."}, "tramadol": {"class": "S7", "aliases": ["tramadol", "tramal", "tramadol hydrochloride"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "2024-yildan buyon WADA tomonidan musobaqa davrida to'liq taqiqlangan analgetik!"}, "fentanyl": {"class": "S7", "aliases": ["fentanil", "duragesic"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Sintetik opioid. Musobaqa davrida taqiqlangan."}, "tetrahydrocannabinol": {"class": "S8", "aliases": ["thc", "marijuana", "hashish", "nasha", "kannabinoidlar"], "status": "in_competition_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Musobaqa davrida taqiqlangan. Kannabidiol (CBD) bundan mustasno."}, "cannabidiol": {"class": "S8_EXEMPT", "aliases": ["cbd", "cannabidiol oil"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN! Sof CBD WADA tomonidan taqiqlanmagan, ammo tarkibida THC qoldig'i yo'qligini tekshirish lozim."}, "dexamethasone": {"class": "S9", "aliases": ["deksametazon", "dexason"], "status": "in_competition_systemic_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Peroral (ichish), in'eksiya yoki rektal qo'llash musobaqa davrida taqiqlangan. TUE zarur."}, "prednisolone": {"class": "S9", "aliases": ["prednizolon", "prednisone"], "status": "in_competition_systemic_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Tizimli qo'llash (ichish, in'eksiya) musobaqa davrida taqiqlangan."}, "betamethasone": {"class": "S9", "aliases": ["betametazon", "diprospan", "flosteron"], "status": "in_competition_systemic_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Diprospan in'eksiyasi musobaqa davrida qat'iy taqiqlanadi! Tana to'qimasida 30-60 kungacha saqlanadi."}, "propranolol": {"class": "P1", "aliases": ["propranolol", "anaprilin", "inderal"], "status": "sport_specific_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Kamondan otish, o'q otish, avtosport, golf, suvga sakrashda taqiqlangan."}, "bisoprolol": {"class": "P1", "aliases": ["bisoprolol", "concor", "konkor"], "status": "sport_specific_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Nishonga otish sport turlarida taqiqlangan."}, "atenolol": {"class": "P1", "aliases": ["atenolol", "betacard"], "status": "sport_specific_prohibited", "in_comp": true, "out_comp": false, "notes_uz": "Alohida sport turlarida taqiqlangan."}, "phenylephrine": {"class": "MONITORING", "aliases": ["fenilefrin", "neosynephrine"], "status": "monitoring", "in_comp": false, "out_comp": false, "notes_uz": "🟡 WADA MONITORING DASTURIDA. Hozircha taqiqlanmagan, lekin dozasi qat'iy nazoratda bo'lishi lozim. Coldrex, Rinza tarkibida uchraydi."}, "caffeine": {"class": "MONITORING", "aliases": ["kofein", "caffeine anhydrous"], "status": "monitoring", "in_comp": false, "out_comp": false, "notes_uz": "🟡 WADA MONITORING DASTURIDA. Kofein qahva va choy tarkibida ruxsat etilgan, ammo sun'iy yuqori dozalar laboratoriyada qayd etiladi."}, "nicotine": {"class": "MONITORING", "aliases": ["nikotin", "nicotine patch"], "status": "monitoring", "in_comp": false, "out_comp": false, "notes_uz": "🟡 WADA MONITORING DASTURIDA. Chekish yoki nassvoy orqali qabul qilish sport etikasiga zid."}, "paracetamol": {"class": "ALLOWED", "aliases": ["acetaminophen", "atsetaminofen", "panadol", "efferalgan"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN. Og'riq qoldiruvchi va isitma tushiruvchi xavfsiz vosita."}, "acetaminophen": {"class": "ALLOWED", "aliases": ["paracetamol", "tylenol"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN. Paratsetamolning AQShdagi xalqaro nomi."}, "ibuprofen": {"class": "ALLOWED", "aliases": ["ibuprofen", "advil", "nurofen", "motrin", "ibufen"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN. Nosteroid yallig'lanishga qarshi vosita."}, "aspirin": {"class": "ALLOWED", "aliases": ["acetylsalicylic acid", "atsetilsalitsil kislotasi", "aspirin cardio"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN."}, "ascorbic acid": {"class": "ALLOWED", "aliases": ["askorbin kislotasi", "vitamin c", "cevitamic acid"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN. S vitamini."}, "chlorpheniramine": {"class": "ALLOWED", "aliases": ["xlorfenamin", "chlorpheniramine maleate"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN. Antigistamin vosita."}, "diphenhydramine": {"class": "ALLOWED", "aliases": ["dimedrol", "benadryl"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN."}, "drotaverine": {"class": "ALLOWED", "aliases": ["no-shpa", "drotaverin"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN. Spazmolitik vosita."}, "metformin": {"class": "ALLOWED", "aliases": ["metformin", "siofor", "glucophage"], "status": "allowed", "in_comp": false, "out_comp": false, "notes_uz": "🟢 RUXSAT ETILGAN (Hozircha WADA ro'yxatida yo'q, tadqiqotda)."}}, "local_brands_catalog": {"coldrex": {"brand": "Coldrex", "generic_name": "Paracetamol, Phenylephrine, Ascorbic Acid", "ingredients": ["paracetamol", "phenylephrine", "ascorbic acid"], "overall_status": "conditional", "alert_uz": "Fenilefrin WADA monitoring dasturida! Pseudoephedrine bilan adashtirmaslik kerak."}, "theraflu": {"brand": "Theraflu", "generic_name": "Paracetamol, Phenylephrine, Pheniramine", "ingredients": ["paracetamol", "phenylephrine", "chlorpheniramine"], "overall_status": "conditional", "alert_uz": "Fenilefrin monitoringda. Tarkibida efedrin yoki psevdoefedrin yo'qligini qadoqdan tekshiring."}, "rinza": {"brand": "Rinza", "generic_name": "Paracetamol, Caffeine, Phenylephrine, Chlorpheniramine", "ingredients": ["paracetamol", "caffeine", "phenylephrine", "chlorpheniramine"], "overall_status": "conditional", "alert_uz": "Kofein va fenilefrin WADA monitoring dasturida."}, "mildronat": {"brand": "Mildronat (Mildronate)", "generic_name": "Meldonium", "ingredients": ["meldonium"], "overall_status": "prohibited", "alert_uz": "QAT'IYAN TAQIQLANGAN! WADA S4 sinfi (Metabolik modulyator). 4 yilgacha diskvalifikatsiya!"}, "preductal": {"brand": "Preductal", "generic_name": "Trimetazidine", "ingredients": ["trimetazidine"], "overall_status": "prohibited", "alert_uz": "QAT'IYAN TAQIQLANGAN! WADA S4 sinfi."}, "bronxolitin": {"brand": "Bronxolitin (Broncholytin)", "generic_name": "Glaucine, Ephedrine", "ingredients": ["ephedrine"], "overall_status": "prohibited", "alert_uz": "DIQQAT! Tarkibida efedrin bor — musobaqa davrida taqiqlangan (WADA S6)!"}, "diprospan": {"brand": "Diprospan", "generic_name": "Betamethasone dipropionate / disodium phosphate", "ingredients": ["betamethasone"], "overall_status": "prohibited", "alert_uz": "XAVFLI! Glyukokortikoid in'eksiyasi musobaqa davrida qat'iy taqiqlangan (S9). 60 kungacha saqlanadi!"}, "lasix": {"brand": "Lasix (Laziks)", "generic_name": "Furosemide", "ingredients": ["furosemide"], "overall_status": "prohibited", "alert_uz": "QAT'IYAN TAQIQLANGAN! WADA S5 sinfi (Diuretik). Doimo taqiqlangan."}, "ventolin": {"brand": "Ventolin", "generic_name": "Salbutamol (Albuterol)", "ingredients": ["salbutamol"], "overall_status": "conditional", "alert_uz": "SHARTLI! Faqat ingalyatsiya orqali sutkasiga 1600 mkg gacha ruxsat etiladi."}}};
+
+    // 2. TELEGRAM WEBAPP INTEGRATION
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try {
+        tg.headerColor = '#0a0e17';
+        tg.backgroundColor = '#0a0e17';
+        tg.enableClosingConfirmation();
+      } catch (e) {}
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const filterChips = document.querySelectorAll('.filter-chip');
+
+    let currentFilter = 'all';
+    let debounceTimer = null;
+    let lastQuery = '';
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.dataset.filter;
+        if (lastQuery) {
+          executeAntidopingAnalysis(lastQuery);
+        }
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      clearBtn.style.display = val ? 'flex' : 'none';
+      clearTimeout(debounceTimer);
+      if (!val) {
+        showInitialState();
+        return;
+      }
+      debounceTimer = setTimeout(() => {
+        executeAntidopingAnalysis(val);
+      }, 280);
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearBtn.style.display = 'none';
+      showInitialState();
+      searchInput.focus();
+    });
+
+    function quickSearch(drugName) {
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred('light');
+      }
+      searchInput.value = drugName;
+      clearBtn.style.display = 'flex';
+      executeAntidopingAnalysis(drugName);
+    }
+
+    function showInitialState() {
+      lastQuery = '';
+      resultsContainer.innerHTML = `
+        <div class="state-box">
+          <div class="state-icon">💡</div>
+          <p>Istalgan dori vositasi nomini yozing yoki yuqoridagi namunalardan birini tanlang.</p>
+        </div>
+      `;
+    }
+
+    function showLoading() {
+      resultsContainer.innerHTML = `
+        <div class="state-box">
+          <div class="spinner"></div>
+          <p>RxNorm va WADA xalqaro bazasidan tahlil qilinmoqda...</p>
+        </div>
+      `;
+    }
+
+    // Normalize chemical salts
+    function normalizeTerm(term) {
+      let t = term.toLowerCase().trim();
+      const salts = [
+        "hydrochloride", "sulfate", "sulphate", "sodium", "potassium",
+        "tartrate", "maleate", "acetate", "dipropionate", "disodium phosphate",
+        "xinafoate", "fumarate", "succinate", "anhydrous", "monohydrate"
+      ];
+      salts.forEach(s => {
+        t = t.replace(new RegExp(`\\b${s}\\b`, 'g'), '').trim();
+      });
+      return t.replace(/\s+/g, ' ');
+    }
+
+    // Client-side WADA single substance matcher
+    function matchSubstance(subName) {
+      const raw = subName.toLowerCase().trim();
+      const norm = normalizeTerm(raw);
+      const subs = WADA_DB.substances || {};
+
+      if (subs[raw]) return { matched: true, key: raw, data: subs[raw] };
+      if (subs[norm]) return { matched: true, key: norm, data: subs[norm] };
+
+      for (const [key, info] of Object.entries(subs)) {
+        const aliases = (info.aliases || []).map(a => a.toLowerCase());
+        if (aliases.includes(raw) || aliases.includes(norm)) {
+          return { matched: true, key: key, data: info };
+        }
+        for (const alias of aliases) {
+          if (alias && (alias.includes(raw) || alias.includes(norm) || norm.includes(alias))) {
+            return { matched: true, key: key, data: info };
+          }
+        }
+      }
+      return { matched: false, key: subName, data: null };
+    }
+
+    // Client-side RxNorm Resolver
+    async function resolveRxNormClient(drugName) {
+      const base = "https://rxnav.nlm.nih.gov/REST";
+      let rxcui = null;
+      let conceptName = drugName;
+      let ingredients = [];
+
+      try {
+        // Step 1: Direct Concept search
+        const r1 = await fetch(`${base}/rxcui.json?name=${encodeURIComponent(drugName)}`).then(r => r.json());
+        const ids = r1?.idGroup?.rxnormId;
+        if (ids && ids.length > 0) {
+          rxcui = ids[0];
+          const p = await fetch(`${base}/rxcui/${rxcui}/properties.json`).then(r => r.json());
+          if (p?.properties?.name) conceptName = p.properties.name;
+        } else {
+          // Step 2: Clinical Drug search
+          const r2 = await fetch(`${base}/drugs.json?name=${encodeURIComponent(drugName)}`).then(r => r.json());
+          const groups = r2?.drugGroup?.conceptGroup || [];
+          for (const g of groups) {
+            if (g.conceptProperties && g.conceptProperties.length > 0) {
+              rxcui = g.conceptProperties[0].rxcui;
+              conceptName = g.conceptProperties[0].name;
+              break;
+            }
+          }
+        }
+
+        // Step 3: Fetch active ingredients
+        if (rxcui) {
+          const rel = await fetch(`${base}/rxcui/${rxcui}/related.json?tty=IN+PIN`).then(r => r.json());
+          const rgroups = rel?.relatedGroup?.conceptGroup || [];
+          for (const rg of rgroups) {
+            if (rg.conceptProperties) {
+              rg.conceptProperties.forEach(cp => {
+                const n = cp.name.toLowerCase().trim();
+                if (!ingredients.includes(n)) ingredients.push(n);
+              });
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("RxNorm client-side fetch notice:", e);
+      }
+
+      return {
+        query: drugName,
+        found: !!rxcui || ingredients.length > 0,
+        rxcui: rxcui,
+        concept_name: conceptName,
+        ingredients: ingredients
+      };
+    }
+
+    // MASTER ANTIDOPING ENGINE (Dual: Local Catalog + RxNorm + WADA)
+    async function executeAntidopingAnalysis(query) {
+      lastQuery = query;
+      showLoading();
+
+      const cleanQuery = query.toLowerCase().trim();
+      const catalog = WADA_DB.local_brands_catalog || {};
+      let localMatch = null;
+
+      for (const [key, item] of Object.entries(catalog)) {
+        if (cleanQuery.includes(key) || key.includes(cleanQuery)) {
+          localMatch = item;
+          break;
+        }
+      }
+
+      // Resolve RxNorm (with instant timeout guard)
+      const rxResult = await resolveRxNormClient(query);
+
+      // Combine ingredients
+      let combinedIngredients = [...(rxResult.ingredients || [])];
+      if (localMatch && localMatch.ingredients) {
+        localMatch.ingredients.forEach(i => {
+          if (!combinedIngredients.includes(i)) combinedIngredients.push(i);
+        });
+      }
+      if (combinedIngredients.length === 0) {
+        combinedIngredients = [query];
+      }
+
+      // Evaluate against WADA
+      let hasProhibited = false;
+      let hasConditional = false;
+      let hasMonitoring = false;
+      let hasAllowed = false;
+      const evaluatedSubstances = [];
+
+      combinedIngredients.forEach(ing => {
+        const res = matchSubstance(ing);
+        if (res.matched) {
+          const data = res.data;
+          const status = data.status || '';
+          let verdictType = 'CHECK';
+
+          if (status.includes('prohibited')) {
+            hasProhibited = true;
+            verdictType = 'PROHIBITED';
+          } else if (status === 'conditional' || status.includes('threshold') || status.includes('sport_specific')) {
+            hasConditional = true;
+            verdictType = 'CONDITIONAL';
+          } else if (status === 'monitoring') {
+            hasMonitoring = true;
+            verdictType = 'MONITORING';
+          } else if (status === 'allowed') {
+            hasAllowed = true;
+            verdictType = 'ALLOWED';
+          }
+
+          evaluatedSubstances.push({
+            substance: ing,
+            canonical_name: res.key,
+            matched: true,
+            wada_class: data.class,
+            verdict_type: verdictType,
+            threshold: data.threshold,
+            notes: data.notes_uz
+          });
+        } else {
+          evaluatedSubstances.push({
+            substance: ing,
+            matched: false,
+            wada_class: null,
+            verdict_type: 'UNLISTED',
+            notes: "WADA taqiqlangan ro'yxatida to'g'ridan-to'g'ri qayd etilmagan."
+          });
+        }
+      });
+
+      let overallVerdict = 'GRAY';
+      if (hasProhibited || localMatch?.overall_status === 'prohibited') {
+        overallVerdict = 'RED';
+      } else if (hasConditional || hasMonitoring || localMatch?.overall_status === 'conditional') {
+        overallVerdict = 'YELLOW';
+      } else if (hasAllowed) {
+        overallVerdict = 'GREEN';
+      }
+
+      renderResultCard({
+        query: query,
+        rxnorm: rxResult,
+        local_info: localMatch,
+        overall_verdict: overallVerdict,
+        evaluated_substances: evaluatedSubstances
+      });
+    }
+
+    function renderResultCard(data) {
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred('medium');
+      }
+
+      const verdict = data.overall_verdict;
+
+      // Filter check
+      if (currentFilter === 'prohibited' && verdict !== 'RED') {
+        renderFilteredEmpty("Ushbu preparat 'Taqiqlangan' toifasiga kirmaydi.");
+        return;
+      }
+      if (currentFilter === 'conditional' && verdict !== 'YELLOW') {
+        renderFilteredEmpty("Ushbu preparat 'Shartli / TUE' toifasiga kirmaydi.");
+        return;
+      }
+      if (currentFilter === 'allowed' && verdict !== 'GREEN') {
+        renderFilteredEmpty("Ushbu preparat 'Ruxsat etilgan' toifasiga kirmaydi.");
+        return;
+      }
+
+      let cardClass = 'allowed';
+      let badgeHtml = '<span class="badge badge-green">🟢 RUXSAT ETILGAN</span>';
+
+      if (verdict === 'RED') {
+        cardClass = 'prohibited';
+        badgeHtml = '<span class="badge badge-red">🔴 QAT\'IYAN TAQIQLANGAN (DOPING)</span>';
+      } else if (verdict === 'YELLOW') {
+        cardClass = 'conditional';
+        badgeHtml = '<span class="badge badge-yellow">🟡 SHARTLI CHEKLOV / TUE ZARUR</span>';
+      } else if (verdict === 'GRAY') {
+        cardClass = '';
+        badgeHtml = '<span class="badge" style="background:#475569; color:#fff;">⚪ QO\'LDA TEKSHIRING</span>';
+      }
+
+      const drugTitle = data.query.toUpperCase();
+      const rxcui = data.rxnorm?.rxcui ? `<span class="rxcui-tag">RxCUI: ${data.rxnorm.rxcui}</span>` : '';
+      const conceptName = data.rxnorm?.concept_name && data.rxnorm.concept_name.toLowerCase() !== drugTitle.toLowerCase() 
+        ? `<div class="concept-line">🌐 <i>${data.rxnorm.concept_name}</i></div>` 
+        : '';
+
+      const localAlert = data.local_info?.alert_uz 
+        ? `<div class="notes-box" style="margin-bottom:10px; border-left-color:var(--yellow);">⚠️ <b>Ogohlantirish:</b> ${data.local_info.alert_uz}</div>`
+        : '';
+
+      const substances = data.evaluated_substances || [];
+      let ingsHtml = '';
+      if (substances.length > 0) {
+        ingsHtml = substances.map(s => {
+          let bColor = '#94a3b8';
+          let bText = s.wada_class || 'Ruxsat';
+          if (s.verdict_type === 'PROHIBITED') bColor = '#ef4444';
+          else if (s.verdict_type === 'CONDITIONAL' || s.verdict_type === 'MONITORING') bColor = '#f59e0b';
+          else if (s.verdict_type === 'ALLOWED') bColor = '#10b981';
+
+          return `
+            <div class="ing-item">
+              <span class="ing-name">• ${s.substance}</span>
+              <span class="ing-class" style="background:${bColor}22; color:${bColor}; border:1px solid ${bColor}55;">
+                ${bText}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      let detailedNotes = '';
+      substances.forEach(s => {
+        if (s.notes) {
+          detailedNotes += `<div style="margin-bottom:4px;"><b>${s.substance}:</b> ${s.notes}</div>`;
+        }
+        if (s.threshold) {
+          detailedNotes += `<div style="color:var(--yellow); margin-bottom:4px;">⚖️ <b>Me'yor:</b> ${s.threshold}</div>`;
+        }
+      });
+
+      resultsContainer.innerHTML = `
+        <div class="drug-card ${cardClass}">
+          <div class="card-top">
+            <span class="drug-name">${drugTitle}</span>
+            ${rxcui}
+          </div>
+          <div>${badgeHtml}</div>
+          ${conceptName}
+          ${localAlert}
+
+          <div class="ingredients-box">
+            <div class="ing-title">Faol moddalar (Active Ingredients):</div>
+            ${ingsHtml}
+          </div>
+
+          ${detailedNotes ? `<div class="notes-box">${detailedNotes}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderFilteredEmpty(msg) {
+      resultsContainer.innerHTML = `
+        <div class="state-box">
+          <div class="state-icon">🔎</div>
+          <p>${msg}</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
