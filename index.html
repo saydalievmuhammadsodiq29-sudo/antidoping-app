@@ -8,33 +8,33 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      /* Orqa fon: Och Ko'k (Light Blue) + Ustida Shaffof Oynalar (Frosted Glass) */
-      --bg-base: #dff1fd;
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 100%);
-      --glass-bg-strong: rgba(240, 249, 255, 0.76);
-      --glass-hover: rgba(255, 255, 255, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.75);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 10px 30px rgba(2, 132, 199, 0.13);
+      /* Shaffof Glassmorphism Palitrasi (Rasmdagi kabi chuqur tungi fon + shaffof oyna) */
+      --bg-base: #071330;
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.04) 100%);
+      --glass-bg-strong: rgba(12, 24, 52, 0.78);
+      --glass-hover: rgba(255, 255, 255, 0.20);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
 
-      --text-main: #0f172a;
-      --text-muted: #334155;
-      --text-soft: #475569;
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --text-soft: rgba(255, 255, 255, 0.58);
 
-      --accent: #0284c7;
-      --accent-glow: rgba(2, 132, 199, 0.22);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
 
-      --red: #dc2626;
-      --red-glass: linear-gradient(145deg, rgba(254, 226, 226, 0.62), rgba(255, 255, 255, 0.34));
-      --red-border: rgba(248, 113, 113, 0.68);
+      --red: #ef4444;
+      --red-glass: linear-gradient(145deg, rgba(239, 68, 68, 0.24), rgba(153, 27, 27, 0.12));
+      --red-border: rgba(248, 113, 113, 0.48);
 
-      --yellow: #d97706;
-      --yellow-glass: linear-gradient(145deg, rgba(254, 243, 199, 0.65), rgba(255, 255, 255, 0.34));
-      --yellow-border: rgba(251, 191, 36, 0.70);
+      --yellow: #f59e0b;
+      --yellow-glass: linear-gradient(145deg, rgba(245, 158, 11, 0.24), rgba(146, 64, 14, 0.12));
+      --yellow-border: rgba(251, 191, 36, 0.48);
 
-      --green: #16a34a;
-      --green-glass: linear-gradient(145deg, rgba(220, 252, 231, 0.62), rgba(255, 255, 255, 0.34));
-      --green-border: rgba(74, 222, 128, 0.68);
+      --green: #22c55e;
+      --green-glass: linear-gradient(145deg, rgba(34, 197, 94, 0.24), rgba(22, 101, 52, 0.12));
+      --green-border: rgba(74, 222, 128, 0.45);
 
       --radius: 20px;
     }
@@ -58,19 +58,24 @@
       position: relative;
     }
 
-    /* Och ko'k orqa fon (saqlanadi) + Shaffof oynalar ostidagi yumshoq nurlar */
+    /* Atmosferali orqa fon (Rasmdagi kabi shaffof oyna ortidagi chuqur rang va iliq nurlar) */
     .bg-canvas {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 38%, #f0f9ff 100%);
+      background:
+        radial-gradient(circle at 20% 22%, rgba(56, 189, 248, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 78% 36%, rgba(245, 158, 11, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 60% 76%, rgba(20, 184, 166, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 20% 85%, rgba(37, 99, 235, 0.36) 0%, transparent 45%),
+        linear-gradient(165deg, #061029 0%, #0b2252 48%, #07142e 100%);
     }
     .bg-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(60px);
-      opacity: 0.55;
+      filter: blur(55px);
+      opacity: 0.60;
       pointer-events: none;
     }
     .orb-1 {
@@ -78,22 +83,22 @@
       height: 240px;
       top: -40px;
       left: -50px;
-      background: #7dd3fc;
+      background: #2563eb;
     }
     .orb-2 {
-      width: 220px;
-      height: 220px;
-      top: 32%;
-      right: -60px;
-      background: #38bdf8;
-      opacity: 0.32;
+      width: 230px;
+      height: 230px;
+      top: 30%;
+      right: -50px;
+      background: #f59e0b;
+      opacity: 0.45;
     }
     .orb-3 {
       width: 260px;
       height: 260px;
       bottom: -60px;
       left: 20%;
-      background: #93c5fd;
+      background: #0d9488;
       opacity: 0.40;
     }
 
@@ -130,24 +135,24 @@
       width: 42px;
       height: 42px;
       border-radius: 13px;
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(37, 99, 235, 0.35));
+      border: 1px solid rgba(255, 255, 255, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .header h1 {
       font-size: 16px;
-      font-weight: 800;
-      color: #0369a1;
+      font-weight: 700;
+      color: #ffffff;
       line-height: 1.2;
       letter-spacing: -0.2px;
     }
     .header p {
       font-size: 11px;
-      color: var(--text-soft);
+      color: var(--text-muted);
       font-weight: 500;
       margin-top: 2px;
     }
@@ -155,9 +160,9 @@
       font-size: 11px;
       padding: 5px 11px;
       border-radius: 20px;
-      background: rgba(236, 253, 245, 0.65);
-      color: #15803d;
-      border: 1px solid rgba(134, 239, 172, 0.75);
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.38);
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -185,27 +190,27 @@
     .search-input {
       width: 100%;
       height: 52px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.32));
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 18px;
-      color: #0f172a;
+      color: #ffffff;
       font-size: 15px;
       font-weight: 600;
       padding: 0 44px 0 46px;
       outline: none;
       transition: all 0.22s ease;
-      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
     .search-input::placeholder {
-      color: #64748b;
+      color: rgba(255, 255, 255, 0.62);
       font-weight: 500;
     }
     .search-input:focus {
-      border-color: rgba(2, 132, 199, 0.65);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45));
-      box-shadow: 0 0 20px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-color: rgba(125, 211, 252, 0.72);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+      box-shadow: 0 0 22px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.38);
     }
     .search-icon {
       position: absolute;
@@ -213,7 +218,7 @@
       top: 50%;
       transform: translateY(-50%);
       font-size: 18px;
-      color: var(--accent);
+      color: rgba(255, 255, 255, 0.85);
       pointer-events: none;
     }
     .clear-btn {
@@ -221,9 +226,9 @@
       right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.60);
-      border: 1px solid rgba(203, 213, 225, 0.8);
-      color: #334155;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -241,12 +246,12 @@
       top: calc(100% + 8px);
       left: 0;
       right: 0;
-      background: rgba(240, 249, 255, 0.82);
+      background: rgba(12, 24, 54, 0.82);
       backdrop-filter: blur(26px) saturate(180%);
       -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 18px;
-      box-shadow: 0 16px 36px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
       max-height: 260px;
       overflow-y: auto;
       display: none;
@@ -262,7 +267,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(2, 132, 199, 0.10);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -270,16 +275,16 @@
       border-bottom: none;
     }
     .autocomplete-item:hover, .autocomplete-item:active {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.14);
     }
     .auto-drug-name {
       font-size: 14px;
       font-weight: 700;
-      color: #0f172a;
+      color: #ffffff;
     }
     .auto-sub-name {
       font-size: 11px;
-      color: #475569;
+      color: var(--text-muted);
       margin-top: 2px;
     }
     .auto-badge {
@@ -305,23 +310,23 @@
     .filter-chip {
       white-space: nowrap;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 8px 14px;
       border-radius: 20px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      color: #0369a1;
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .filter-chip.active {
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.86), rgba(3, 105, 161, 0.90));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(37, 99, 235, 0.36));
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      border-color: rgba(125, 211, 252, 0.65);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.40);
     }
 
     /* Quick Suggestions (Shaffof oyna tugmachalari) */
@@ -336,19 +341,19 @@
       font-weight: 600;
       padding: 7px 12px;
       border-radius: 13px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      color: #0369a1;
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
       transition: 0.18s;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .sug-badge:hover, .sug-badge:active {
-      background: rgba(2, 132, 199, 0.85);
+      background: rgba(56, 189, 248, 0.35);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.65);
+      border-color: rgba(255, 255, 255, 0.50);
       transform: translateY(-1px);
     }
 
@@ -399,16 +404,16 @@
     .drug-name {
       font-size: 18px;
       font-weight: 800;
-      color: #0f172a;
+      color: #ffffff;
       letter-spacing: -0.2px;
     }
     .rxcui-tag {
       font-size: 11px;
       padding: 4px 9px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      color: #0369a1;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #bae6fd;
       font-family: monospace;
       font-weight: 700;
     }
@@ -448,13 +453,13 @@
     }
 
     .ingredients-box {
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
     .ing-title {
       font-size: 11px;
@@ -470,14 +475,14 @@
       align-items: center;
       font-size: 14px;
       padding: 7px 0;
-      border-bottom: 1px solid rgba(2, 132, 199, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     }
     .ing-item:last-child {
       border-bottom: none;
     }
     .ing-name {
-      font-weight: 700;
-      color: #0f172a;
+      font-weight: 600;
+      color: #ffffff;
     }
     .ing-class {
       font-size: 11px;
@@ -488,12 +493,12 @@
 
     .notes-box {
       font-size: 13px;
-      color: #1e293b;
+      color: rgba(255, 255, 255, 0.92);
       line-height: 1.5;
       padding: 11px 13px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-left: 4px solid var(--accent);
       margin-top: 8px;
     }
@@ -517,7 +522,7 @@
     .widget-checklist {
       margin-top: 16px;
       text-align: left;
-      border-top: 1px solid rgba(2, 132, 199, 0.15);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       padding-top: 12px;
       display: flex;
       flex-direction: column;
@@ -528,20 +533,20 @@
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
-      color: #1e293b;
-      font-weight: 600;
+      color: rgba(255, 255, 255, 0.90);
+      font-weight: 500;
       padding: 4px 2px;
     }
     .widget-row span:last-child {
-      color: #0369a1;
+      color: rgba(255, 255, 255, 0.65);
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
+      font-weight: 600;
     }
     .spinner {
       width: 36px;
       height: 36px;
-      border: 3px solid rgba(2, 132, 199, 0.22);
-      border-top-color: #0284c7;
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #7dd3fc;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 0 auto 12px;
@@ -562,15 +567,15 @@
       gap: 8px;
       padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      background: rgba(10, 16, 34, 0.72);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
       font-size: 11px;
-      color: #0f172a;
-      font-weight: 700;
+      color: rgba(255, 255, 255, 0.90);
+      font-weight: 600;
     }
     .dock-dot {
       width: 7px;
@@ -644,8 +649,8 @@
   <div class="results-container" id="resultsContainer">
     <div class="state-box" id="initialState">
       <div class="state-icon">🛡️</div>
-      <p style="font-weight:700; color:#0f172a; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
-      <p style="font-size:13px; color:#475569;">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
+      <p style="font-weight:700; color:#ffffff; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
+      <p style="font-size:13px; color:rgba(255,255,255,0.75);">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
       <div class="widget-checklist">
         <div class="widget-row"><span>☑️ WADA 2026 Ro'yxati</span><span>Faol</span></div>
         <div class="widget-row"><span>☑️ NLM RxNorm Bazasi</span><span>Ulangan</span></div>
@@ -696,9 +701,9 @@
       tg.ready();
       tg.expand();
       try {
-        // Telegram tepa va past foni och ko'k rangda qoladi!
-        tg.headerColor = '#e0f2fe';
-        tg.backgroundColor = '#e0f2fe';
+        // Telegram tepa va past foni shaffof tungi moviy rangda bo'ladi!
+        tg.headerColor = '#071330';
+        tg.backgroundColor = '#071330';
         tg.enableClosingConfirmation();
       } catch (e) {}
     }
@@ -807,8 +812,8 @@
       resultsContainer.innerHTML = `
         <div class="state-box">
           <div class="state-icon">🛡️</div>
-          <p style="font-weight:700; color:#0f172a; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
-          <p style="font-size:13px; color:#475569;">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
+          <p style="font-weight:700; color:#ffffff; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
+          <p style="font-size:13px; color:rgba(255,255,255,0.75);">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
           <div class="widget-checklist">
             <div class="widget-row"><span>☑️ WADA 2026 Ro'yxati</span><span>Faol</span></div>
             <div class="widget-row"><span>☑️ NLM RxNorm Bazasi</span><span>Ulangan</span></div>
@@ -822,7 +827,7 @@
       resultsContainer.innerHTML = `
         <div class="state-box">
           <div class="spinner"></div>
-          <p style="font-weight:600; color:#0369a1;">RxNorm va WADA xalqaro bazasidan tahlil qilinmoqda...</p>
+          <p style="font-weight:600; color:#bae6fd;">RxNorm va WADA xalqaro bazasidan tahlil qilinmoqda...</p>
         </div>
       `;
     }
@@ -1054,19 +1059,19 @@
         : '';
 
       const localAlert = data.local_info?.alert_uz 
-        ? `<div class="notes-box" style="margin-bottom:10px; border-left-color:var(--yellow); background:rgba(254, 243, 199, 0.55);">⚠️ <b>Ogohlantirish:</b> ${data.local_info.alert_uz}</div>`
+        ? `<div class="notes-box" style="margin-bottom:10px; border-left-color:var(--yellow); background:rgba(245, 158, 11, 0.16);">⚠️ <b>Ogohlantirish:</b> ${data.local_info.alert_uz}</div>`
         : '';
 
       const substances = data.evaluated_substances || [];
       let ingsHtml = '';
       if (substances.length > 0) {
         ingsHtml = substances.map(s => {
-          let bColor = '#475569';
-          let bBg = 'rgba(241, 245, 249, 0.72)';
+          let bColor = '#cbd5e1';
+          let bBg = 'rgba(255, 255, 255, 0.12)';
           let bText = s.wada_class || 'Ruxsat';
-          if (s.verdict_type === 'PROHIBITED') { bColor = '#dc2626'; bBg = 'rgba(254, 226, 226, 0.75)'; }
-          else if (s.verdict_type === 'CONDITIONAL' || s.verdict_type === 'MONITORING') { bColor = '#d97706'; bBg = 'rgba(254, 243, 199, 0.78)'; }
-          else if (s.verdict_type === 'ALLOWED') { bColor = '#16a34a'; bBg = 'rgba(220, 252, 231, 0.75)'; }
+          if (s.verdict_type === 'PROHIBITED') { bColor = '#fca5a5'; bBg = 'rgba(239, 68, 68, 0.25)'; }
+          else if (s.verdict_type === 'CONDITIONAL' || s.verdict_type === 'MONITORING') { bColor = '#fcd34d'; bBg = 'rgba(245, 158, 11, 0.25)'; }
+          else if (s.verdict_type === 'ALLOWED') { bColor = '#86efac'; bBg = 'rgba(34, 197, 94, 0.25)'; }
 
           return `
             <div class="ing-item">
@@ -1113,7 +1118,7 @@
       resultsContainer.innerHTML = `
         <div class="state-box">
           <div class="state-icon">🔎</div>
-          <p style="font-weight:600; color:#475569;">${msg}</p>
+          <p style="font-weight:600; color:#e2e8f0;">${msg}</p>
         </div>
       `;
     }
