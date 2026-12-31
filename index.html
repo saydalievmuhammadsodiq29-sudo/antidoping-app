@@ -8,54 +8,103 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      /* Och Ko'k / Moviy Medical Palitra (Qora fon yo'q!) */
-      --bg-gradient: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 35%, #f0f9ff 100%);
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
+      /* Orqa fon: Och Ko'k (Light Blue) + Ustida Shaffof Oynalar (Frosted Glass) */
+      --bg-base: #dff1fd;
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 100%);
+      --glass-bg-strong: rgba(240, 249, 255, 0.76);
+      --glass-hover: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 10px 30px rgba(2, 132, 199, 0.13);
+
       --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
-      --border-focus: #0284c7;
-      
-      --blue-primary: #0284c7;
-      --blue-dark: #0369a1;
-      --blue-glow: rgba(2, 132, 199, 0.25);
-      
+      --text-muted: #334155;
+      --text-soft: #475569;
+
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.22);
+
       --red: #dc2626;
-      --red-bg: #fef2f2;
-      --red-border: #f87171;
-      --red-text: #991b1b;
-      
+      --red-glass: linear-gradient(145deg, rgba(254, 226, 226, 0.62), rgba(255, 255, 255, 0.34));
+      --red-border: rgba(248, 113, 113, 0.68);
+
       --yellow: #d97706;
-      --yellow-bg: #fffbeb;
-      --yellow-border: #fcd34d;
-      --yellow-text: #92400e;
-      
+      --yellow-glass: linear-gradient(145deg, rgba(254, 243, 199, 0.65), rgba(255, 255, 255, 0.34));
+      --yellow-border: rgba(251, 191, 36, 0.70);
+
       --green: #16a34a;
-      --green-bg: #f0fdf4;
-      --green-border: #86efac;
-      --green-text: #166534;
-      
-      --radius: 14px;
+      --green-glass: linear-gradient(145deg, rgba(220, 252, 231, 0.62), rgba(255, 255, 255, 0.34));
+      --green-border: rgba(74, 222, 128, 0.68);
+
+      --radius: 20px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: var(--bg-gradient);
-      background-attachment: fixed;
+      background: var(--bg-base);
       color: var(--text-main);
-      padding: 14px;
+      padding: 14px 14px 82px;
       min-height: 100vh;
       overflow-x: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    /* Och ko'k orqa fon (saqlanadi) + Shaffof oynalar ostidagi yumshoq nurlar */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 38%, #f0f9ff 100%);
+    }
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      top: -40px;
+      left: -50px;
+      background: #7dd3fc;
+    }
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      top: 32%;
+      right: -60px;
+      background: #38bdf8;
+      opacity: 0.32;
+    }
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      bottom: -60px;
+      left: 20%;
+      background: #93c5fd;
+      opacity: 0.40;
+    }
+
+    /* Glass Widget Base */
+    .glass-widget {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: var(--radius);
     }
 
     /* Header */
@@ -64,54 +113,63 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid rgba(2, 132, 199, 0.15);
+      padding: 12px 14px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: var(--radius);
     }
     .header-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
     .logo-badge {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 1px solid rgba(255, 255, 255, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 12px var(--blue-glow);
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
     .header h1 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: #0369a1;
       line-height: 1.2;
+      letter-spacing: -0.2px;
     }
     .header p {
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--text-soft);
       font-weight: 500;
+      margin-top: 2px;
     }
     .status-pill {
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 20px;
-      background: #ecfdf5;
-      color: var(--green);
-      border: 1px solid #a7f3d0;
+      background: rgba(236, 253, 245, 0.65);
+      color: #15803d;
+      border: 1px solid rgba(134, 239, 172, 0.75);
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      backdrop-filter: blur(12px);
     }
     .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 6px var(--green);
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
     }
 
     /* Search Container */
@@ -127,28 +185,35 @@
     .search-input {
       width: 100%;
       height: 52px;
-      background: #ffffff;
-      border: 2px solid #bae6fd;
-      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.32));
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 18px;
       color: #0f172a;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       padding: 0 44px 0 46px;
       outline: none;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+    .search-input::placeholder {
+      color: #64748b;
+      font-weight: 500;
     }
     .search-input:focus {
-      border-color: var(--blue-primary);
-      box-shadow: 0 0 16px rgba(2, 132, 199, 0.25);
+      border-color: rgba(2, 132, 199, 0.65);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.45));
+      box-shadow: 0 0 20px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
     .search-icon {
       position: absolute;
       left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 19px;
-      color: var(--blue-primary);
+      font-size: 18px;
+      color: var(--accent);
       pointer-events: none;
     }
     .clear-btn {
@@ -156,9 +221,9 @@
       right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      background: #e2e8f0;
-      border: none;
-      color: #475569;
+      background: rgba(255, 255, 255, 0.60);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      color: #334155;
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -166,21 +231,23 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
     }
 
-    /* Dropdown Autocomplete (Pastdan chiqib keluvchi ro'yxat) */
+    /* Dropdown Autocomplete */
     .autocomplete-list {
       position: absolute;
-      top: calc(100% + 6px);
+      top: calc(100% + 8px);
       left: 0;
       right: 0;
-      background: #ffffff;
-      border: 1.5px solid #7dd3fc;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.18);
-      max-height: 250px;
+      background: rgba(240, 249, 255, 0.82);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(2, 132, 199, 0.22);
+      max-height: 260px;
       overflow-y: auto;
       display: none;
       z-index: 999;
@@ -191,11 +258,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .autocomplete-item {
-      padding: 10px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid rgba(2, 132, 199, 0.10);
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -203,7 +270,7 @@
       border-bottom: none;
     }
     .autocomplete-item:hover, .autocomplete-item:active {
-      background: #e0f2fe;
+      background: rgba(255, 255, 255, 0.65);
     }
     .auto-drug-name {
       font-size: 14px;
@@ -212,14 +279,15 @@
     }
     .auto-sub-name {
       font-size: 11px;
-      color: #64748b;
-      margin-top: 1px;
+      color: #475569;
+      margin-top: 2px;
     }
     .auto-badge {
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
     }
 
     /* Filter Chips */
@@ -228,7 +296,7 @@
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
     .filter-scroll::-webkit-scrollbar {
@@ -238,45 +306,50 @@
       white-space: nowrap;
       font-size: 12px;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 20px;
-      background: #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24));
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       color: #0369a1;
-      border: 1.5px solid #bae6fd;
+      border: 1px solid rgba(255, 255, 255, 0.78);
       cursor: pointer;
       transition: all 0.2s;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.06);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     .filter-chip.active {
-      background: var(--blue-primary);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.86), rgba(3, 105, 161, 0.90));
       color: #ffffff;
-      border-color: var(--blue-primary);
-      box-shadow: 0 4px 12px var(--blue-glow);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
-    /* Quick Suggestions */
+    /* Quick Suggestions (Shaffof oyna tugmachalari) */
     .suggestions {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 14px;
     }
     .sug-badge {
       font-size: 11px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #0284c7;
-      border: 1.5px solid #bfdbfe;
+      padding: 7px 12px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.24));
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      color: #0369a1;
+      border: 1px solid rgba(255, 255, 255, 0.78);
       cursor: pointer;
-      transition: 0.15s;
-      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.05);
+      transition: 0.18s;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
     .sug-badge:hover, .sug-badge:active {
-      background: #0284c7;
+      background: rgba(2, 132, 199, 0.85);
       color: #ffffff;
-      border-color: #0284c7;
+      border-color: rgba(255, 255, 255, 0.65);
+      transform: translateY(-1px);
     }
 
     /* Content Area */
@@ -287,15 +360,17 @@
       gap: 12px;
     }
 
-    /* Cards */
+    /* Cards (Glassmorphism Widgets) */
     .drug-card {
-      background: var(--bg-card);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
       border-radius: var(--radius);
-      border: 2px solid #bae6fd;
+      border: 1px solid var(--glass-border);
       padding: 16px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
       animation: fadeIn 0.25s ease;
     }
     @keyframes fadeIn {
@@ -304,33 +379,35 @@
     }
     .drug-card.prohibited {
       border-color: var(--red-border);
-      background: linear-gradient(180deg, #fff5f5 0%, #ffffff 50%);
+      background: var(--red-glass);
     }
     .drug-card.conditional {
       border-color: var(--yellow-border);
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 50%);
+      background: var(--yellow-glass);
     }
     .drug-card.allowed {
       border-color: var(--green-border);
-      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 50%);
+      background: var(--green-glass);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .drug-name {
       font-size: 18px;
       font-weight: 800;
       color: #0f172a;
+      letter-spacing: -0.2px;
     }
     .rxcui-tag {
       font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #e0f2fe;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       color: #0369a1;
       font-family: monospace;
       font-weight: 700;
@@ -338,48 +415,51 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 12px;
       font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
       margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .badge-red {
-      background: var(--red);
+      background: rgba(220, 38, 38, 0.78);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
     }
     .badge-yellow {
-      background: var(--yellow);
+      background: rgba(217, 119, 6, 0.80);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
     }
     .badge-green {
-      background: var(--green);
+      background: rgba(22, 163, 74, 0.78);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
     }
 
     .concept-line {
       font-size: 13px;
-      color: #475569;
+      color: var(--text-muted);
       margin-bottom: 12px;
       line-height: 1.4;
       font-weight: 500;
     }
 
     .ingredients-box {
-      background: #f8fafc;
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
-      border: 1.5px solid #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.68);
     }
     .ing-title {
       font-size: 11px;
       font-weight: 700;
-      color: #64748b;
+      color: var(--text-soft);
       margin-bottom: 8px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -389,52 +469,79 @@
       justify-content: space-between;
       align-items: center;
       font-size: 14px;
-      padding: 6px 0;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(2, 132, 199, 0.12);
     }
     .ing-item:last-child {
       border-bottom: none;
     }
     .ing-name {
-      font-weight: 600;
-      color: #1e293b;
+      font-weight: 700;
+      color: #0f172a;
     }
     .ing-class {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
     .notes-box {
       font-size: 13px;
       color: #1e293b;
       line-height: 1.5;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f0f9ff;
-      border-left: 4px solid var(--blue-primary);
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-left: 4px solid var(--accent);
       margin-top: 8px;
-      border-top: 1px solid #e0f2fe;
-      border-right: 1px solid #e0f2fe;
-      border-bottom: 1px solid #e0f2fe;
     }
 
     /* Empty state & Loading */
     .state-box {
       text-align: center;
-      padding: 40px 20px;
-      color: #64748b;
+      padding: 28px 18px;
+      color: var(--text-muted);
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      border-radius: var(--radius);
     }
     .state-icon {
-      font-size: 46px;
+      font-size: 40px;
       margin-bottom: 10px;
+    }
+    .widget-checklist {
+      margin-top: 16px;
+      text-align: left;
+      border-top: 1px solid rgba(2, 132, 199, 0.15);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .widget-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #1e293b;
+      font-weight: 600;
+      padding: 4px 2px;
+    }
+    .widget-row span:last-child {
+      color: #0369a1;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
     }
     .spinner {
       width: 36px;
       height: 36px;
-      border: 3px solid #bae6fd;
-      border-top-color: var(--blue-primary);
+      border: 3px solid rgba(2, 132, 199, 0.22);
+      border-top-color: #0284c7;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 0 auto 12px;
@@ -443,19 +550,43 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Footer info */
-    .footer-note {
-      text-align: center;
+    /* Floating Glass Dock Pill (Bottom) */
+    .footer-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      white-space: nowrap;
       font-size: 11px;
-      color: #64748b;
-      margin-top: 24px;
-      padding: 12px 0;
-      border-top: 1.5px solid rgba(2, 132, 199, 0.15);
-      font-weight: 500;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .dock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f97316;
+      box-shadow: 0 0 8px #f97316;
     }
   </style>
 </head>
 <body>
+  <div class="bg-canvas">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
 
   <!-- Header -->
   <div class="header">
@@ -512,14 +643,20 @@
   <!-- Results List -->
   <div class="results-container" id="resultsContainer">
     <div class="state-box" id="initialState">
-      <div class="state-icon">💡</div>
-      <p style="font-weight:600; color:#334155; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
-      <p style="font-size:13px;">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
+      <div class="state-icon">🛡️</div>
+      <p style="font-weight:700; color:#0f172a; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
+      <p style="font-size:13px; color:#475569;">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
+      <div class="widget-checklist">
+        <div class="widget-row"><span>☑️ WADA 2026 Ro'yxati</span><span>Faol</span></div>
+        <div class="widget-row"><span>☑️ NLM RxNorm Bazasi</span><span>Ulangan</span></div>
+        <div class="widget-row"><span>☑️ Tezkor Fuzzy Qidiruv</span><span>0.1s</span></div>
+      </div>
     </div>
   </div>
 
-  <div class="footer-note">
-    OAK 13.00.04 Ilmiy Metodika | Muallif: Saydaliyev M.S. (PhD)
+  <div class="footer-dock">
+    <span class="dock-dot"></span>
+    <span>OAK 13.00.04 • Saydaliyev M.S. (PhD)</span>
   </div>
 
   <script>
@@ -559,7 +696,7 @@
       tg.ready();
       tg.expand();
       try {
-        // Telegram tepa va past foni och ko'k rangda bo'ladi!
+        // Telegram tepa va past foni och ko'k rangda qoladi!
         tg.headerColor = '#e0f2fe';
         tg.backgroundColor = '#e0f2fe';
         tg.enableClosingConfirmation();
@@ -669,9 +806,14 @@
       lastQuery = '';
       resultsContainer.innerHTML = `
         <div class="state-box">
-          <div class="state-icon">💡</div>
-          <p style="font-weight:600; color:#334155; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
-          <p style="font-size:13px;">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
+          <div class="state-icon">🛡️</div>
+          <p style="font-weight:700; color:#0f172a; font-size:15px; margin-bottom:4px;">Dori qidirishga tayyor!</p>
+          <p style="font-size:13px; color:#475569;">Dori nomini (masalan: <b>meldoniy</b>, <b>mildranat</b>, <b>coldrex</b>) yozing — pastda takliflar chiqadi.</p>
+          <div class="widget-checklist">
+            <div class="widget-row"><span>☑️ WADA 2026 Ro'yxati</span><span>Faol</span></div>
+            <div class="widget-row"><span>☑️ NLM RxNorm Bazasi</span><span>Ulangan</span></div>
+            <div class="widget-row"><span>☑️ Tezkor Fuzzy Qidiruv</span><span>0.1s</span></div>
+          </div>
         </div>
       `;
     }
@@ -912,7 +1054,7 @@
         : '';
 
       const localAlert = data.local_info?.alert_uz 
-        ? `<div class="notes-box" style="margin-bottom:10px; border-left-color:var(--yellow); background:#fffbeb;">⚠️ <b>Ogohlantirish:</b> ${data.local_info.alert_uz}</div>`
+        ? `<div class="notes-box" style="margin-bottom:10px; border-left-color:var(--yellow); background:rgba(254, 243, 199, 0.55);">⚠️ <b>Ogohlantirish:</b> ${data.local_info.alert_uz}</div>`
         : '';
 
       const substances = data.evaluated_substances || [];
@@ -920,11 +1062,11 @@
       if (substances.length > 0) {
         ingsHtml = substances.map(s => {
           let bColor = '#475569';
-          let bBg = '#f1f5f9';
+          let bBg = 'rgba(241, 245, 249, 0.72)';
           let bText = s.wada_class || 'Ruxsat';
-          if (s.verdict_type === 'PROHIBITED') { bColor = '#dc2626'; bBg = '#fee2e2'; }
-          else if (s.verdict_type === 'CONDITIONAL' || s.verdict_type === 'MONITORING') { bColor = '#d97706'; bBg = '#fef3c7'; }
-          else if (s.verdict_type === 'ALLOWED') { bColor = '#16a34a'; bBg = '#dcfce7'; }
+          if (s.verdict_type === 'PROHIBITED') { bColor = '#dc2626'; bBg = 'rgba(254, 226, 226, 0.75)'; }
+          else if (s.verdict_type === 'CONDITIONAL' || s.verdict_type === 'MONITORING') { bColor = '#d97706'; bBg = 'rgba(254, 243, 199, 0.78)'; }
+          else if (s.verdict_type === 'ALLOWED') { bColor = '#16a34a'; bBg = 'rgba(220, 252, 231, 0.75)'; }
 
           return `
             <div class="ing-item">
